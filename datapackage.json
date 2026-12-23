@@ -1,0 +1,459 @@
+{
+  "name": "supply-chain-pressure-index",
+  "title": "Global Supply Chain Pressure Index",
+  "description": "How strained the world's supply chains are, every month since 1998, from the Federal Reserve Bank of New York. Pressure reached 1.8 in April 2026, the highest since July 2022. The record is 4.4, in December 2021.",
+  "keywords": [
+    "global supply chain pressure index",
+    "gscpi",
+    "supply chain index",
+    "supply chain disruptions",
+    "shipping costs",
+    "new york fed",
+    "inflation",
+    "freight rates"
+  ],
+  "licenses": [
+    {
+      "name": "NYFed-Terms-of-Use",
+      "title": "© 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org",
+      "path": "https://www.newyorkfed.org/privacy/termsofuse"
+    },
+    {
+      "name": "CC-BY-4.0",
+      "title": "DataHub's compilation and documentation only; the New York Fed's figures remain under its Terms of Use",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Reserve Bank of New York, Global Supply Chain Pressure Index",
+      "path": "https://www.newyorkfed.org/research/policy/gscpi"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "minRows": 347,
+      "maxKeyLoss": 0,
+      "resources": {
+        "monthly": {
+          "key": "month",
+          "dateField": "month"
+        },
+        "yearly": {
+          "minRows": 29,
+          "key": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/monthly.csv",
+      "name": "monthly",
+      "title": "Index by month",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "description": "The index as the New York Fed gives it now, in standard deviations from the average. 0 is average pressure, above 0 is more than average.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "first_reading",
+            "type": "number",
+            "description": "The first figure the New York Fed published for the month. Blank before December 2021, because the index was first published in January 2022."
+          },
+          {
+            "name": "first_published",
+            "type": "date",
+            "description": "First day of the month in which that first figure came out."
+          }
+        ],
+        "primaryKey": "month"
+      }
+    },
+    {
+      "path": "data/yearly.csv",
+      "name": "yearly",
+      "title": "Average by year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "months",
+            "type": "integer",
+            "description": "Months with a figure. Below 12 means the year isn't complete.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "average_index",
+            "type": "number",
+            "description": "Average of the monthly figures.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "highest_index",
+            "type": "number",
+            "description": "Highest monthly figure.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "highest_month",
+            "type": "date",
+            "description": "Month of the highest figure.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "lowest_index",
+            "type": "number",
+            "description": "Lowest monthly figure.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "lowest_month",
+            "type": "date",
+            "description": "Month of the lowest figure.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": "year"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "index-by-month",
+      "title": "Supply chain pressure reached 1.8 in April 2026, its highest since 2022. The record is 4.4",
+      "description": "The New York Fed's Global Supply Chain Pressure Index by month, January 1998 to November 2026. Zero is the average since 1998. The unit is standard deviations, a measure of how far from usual a month is. Recent months may still be revised.",
+      "specType": "vega-lite",
+      "resources": [
+        "monthly"
+      ],
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "padding": {
+          "right": 60
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) ? datum.month : toDate(datum.month)",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m')",
+            "as": "m"
+          },
+          {
+            "calculate": "toNumber(datum.index)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.m === '2021-12' ? '4.4, December 2021' : datum.m === '2020-04' ? '3.4, April 2020' : datum.m === '2011-04' ? '1.6, April 2011' : null",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%Y",
+              "grid": false,
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Pressure (0 = average, standard deviations)",
+            "scale": {
+              "domain": [
+                -2,
+                5
+              ]
+            },
+            "axis": {
+              "tickCount": 7
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#6b7280",
+              "strokeWidth": 1.2
+            },
+            "encoding": {
+              "x": null,
+              "y": {
+                "datum": 0
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#0f172a"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Index",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.lab)"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "dy": -6,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.m === '2026-04'"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 60,
+              "color": "#c2410c",
+              "opacity": 1
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.m === '2026-04'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": -4,
+              "dy": -14,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#c2410c"
+            },
+            "encoding": {
+              "text": {
+                "value": "1.8, April 2026"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.m === '2026-11'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": 4,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#0f172a"
+            },
+            "encoding": {
+              "text": {
+                "value": "1.1 now"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "average-by-year",
+      "title": "2026 has averaged 1.1 so far. Only 2020, 2021 and 2022 had more supply chain pressure",
+      "description": "Average of the New York Fed's monthly index in each year since 1998. Zero is the average since 1998. 2026 is January to November.",
+      "specType": "vega-lite",
+      "resources": [
+        "yearly"
+      ],
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "y"
+          },
+          {
+            "calculate": "toNumber(datum.average_index)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.y >= 2020 && datum.y <= 2022 || datum.y === 2026 ? format(datum.v, '.1f') : null",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "values": [
+                1998,
+                2002,
+                2006,
+                2010,
+                2014,
+                2018,
+                2022,
+                2026
+              ]
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Average pressure (0 = average since 1998)",
+            "scale": {
+              "domain": [
+                -1,
+                3.5
+              ]
+            },
+            "axis": {
+              "tickCount": 6
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": [
+                  {
+                    "test": "datum.y === 2026",
+                    "value": "#c2410c"
+                  }
+                ],
+                "value": "#9aa3b2"
+              },
+              "tooltip": [
+                {
+                  "field": "y",
+                  "title": "Year"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Average index",
+                  "format": ".2f"
+                },
+                {
+                  "field": "months",
+                  "title": "Months counted"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.lab)"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "baseline": "bottom",
+              "dy": -4,
+              "fontSize": 12.5,
+              "fontWeight": "bold",
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
