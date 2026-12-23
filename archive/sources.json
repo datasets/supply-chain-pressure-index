@@ -5,11 +5,6 @@
       "name": "gscpi.csv",
       "url": "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx",
       "sha256_of_download": "53a54e8a69857a2d2e9e1043eca9d49541dea92216635c61c8113613323736bf"
-    },
-    {
-      "name": "readings.csv",
-      "url": "https://www.newyorkfed.org/medialibrary/research/interactives/data/gscpi/gscpi_interactive_data.csv",
-      "sha256_of_download": "1c83f0da52d19483d724ddf38149f8981d49d1821dcb0169835a0e5526b6cdf6"
     }
   ]
 }

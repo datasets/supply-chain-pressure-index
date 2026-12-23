@@ -1,6 +1,6 @@
 # Fact sheet (excluded from DataHub sync)
 
-Run `python3 scripts/facts.py` to print these again. Retrieved 23 December 2026.
+Run `python3 scripts/facts.py` to print these again. Retrieved 23 December 2026. October 2023: first published as -1.74 in November 2023, -0.39 in December 2023, from the history file behind the chart on the Fed's page (medialibrary/research/interactives/data/gscpi/gscpi_interactive_data.csv).
 
 ```
 347 months 1998-01 to 2026-11 | mean 0.008 | standard deviation 1.001
@@ -21,7 +21,4 @@ since 2025 [('2025-01', -0.193016672661034), ('2025-02', -0.02727640150810061), 
 months above zero in a row to the latest: 12 | months of 1 or more, by year {2011: 1, 2020: 8, 2021: 12, 2022: 12, 2023: 1, 2026: 7}
 months of 1 or more before 2020: [('2011-04', 1.56)] | share of all months 0.118
 yearly averages {'1998': '-0.63', '1999': '-0.35', '2000': '-0.25', '2001': '-0.86', '2002': '-0.81', '2003': '-0.29', '2004': '-0.13', '2005': '-0.63', '2006': '-0.32', '2007': '-0.50', '2008': '-0.16', '2009': '-0.40', '2010': '0.20', '2011': '0.30', '2012': '-0.29', '2013': '-0.54', '2014': '-0.71', '2015': '-0.53', '2016': '-0.40', '2017': '0.27', '2018': '0.41', '2019': '-0.06', '2020': '1.63', '2021': '3.02', '2022': '2.19', '2023': '-0.61', '2024': '-0.30', '2025': '-0.01', '2026': '1.11'}
-60 months with a first reading | median change, up or down 0.06 | most down [(-0.44, '2022-02', 3.24, 2.8, '2022-03'), (-0.33, '2024-06', -0.03, -0.36, '2024-07'), (-0.3, '2024-02', 0.1, -0.2, '2024-03')] | most up [(0.23, '2022-04', 3.29, 3.52, '2022-05'), (0.33, '2022-01', 3.39, 3.72, '2022-02'), (1.36, '2023-10', -1.74, -0.38, '2023-11')] | changed by 0.3 or more 5
-lowest readings in the release of November 2023 [(-1.742416819, '31-Oct-23'), (-1.579257914, '30-Nov-08'), (-1.544344043, '31-May-23')]
-October 2023 by release [('11/1/2023', -1.74), ('12/1/2023', -0.39), ('1/1/2024', -0.38), ('2/1/2024', -0.38), ('3/1/2024', -0.38), ('4/1/2024', -0.38)]
 ```

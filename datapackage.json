@@ -76,16 +76,6 @@
             "constraints": {
               "required": true
             }
-          },
-          {
-            "name": "first_reading",
-            "type": "number",
-            "description": "The first figure the New York Fed published for the month. Blank before December 2021, because the index was first published in January 2022."
-          },
-          {
-            "name": "first_published",
-            "type": "date",
-            "description": "First day of the month in which that first figure came out."
           }
         ],
         "primaryKey": "month"
@@ -165,7 +155,7 @@
     {
       "name": "index-by-month",
       "title": "Supply chain pressure reached 1.8 in April 2026, its highest since 2022. The record is 4.4",
-      "description": "The New York Fed's Global Supply Chain Pressure Index by month, January 1998 to November 2026. Zero is the average since 1998. The unit is standard deviations, a measure of how far from usual a month is. Recent months may still be revised.",
+      "description": "The New York Fed's Global Supply Chain Pressure Index by month, January 1998 to November 2026. Zero is the long-run average. The unit is standard deviations, a measure of how far from usual a month is. The Fed revises past figures.",
       "specType": "vega-lite",
       "resources": [
         "monthly"
@@ -343,7 +333,7 @@
     {
       "name": "average-by-year",
       "title": "2026 has averaged 1.1 so far. Only 2020, 2021 and 2022 had more supply chain pressure",
-      "description": "Average of the New York Fed's monthly index in each year since 1998. Zero is the average since 1998. 2026 is January to November.",
+      "description": "Average of the New York Fed's monthly index in each year since 1998. Zero is the long-run average. 2026 is January to November.",
       "specType": "vega-lite",
       "resources": [
         "yearly"
@@ -387,7 +377,7 @@
           "y": {
             "field": "v",
             "type": "quantitative",
-            "title": "Average pressure (0 = average since 1998)",
+            "title": "Average pressure (0 = long-run average)",
             "scale": {
               "domain": [
                 -1,
