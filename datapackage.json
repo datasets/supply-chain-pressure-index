@@ -293,8 +293,8 @@
             ],
             "mark": {
               "type": "text",
-              "align": "center",
-              "dx": -4,
+              "align": "left",
+              "dx": -22,
               "dy": -14,
               "fontSize": 12,
               "fontWeight": "bold",
@@ -302,7 +302,7 @@
             },
             "encoding": {
               "text": {
-                "value": "1.8, April 2026"
+                "value": "April 2026: 1.8"
               }
             }
           },
