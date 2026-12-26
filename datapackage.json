@@ -164,7 +164,7 @@
         "width": "container",
         "height": 400,
         "padding": {
-          "right": 60
+          "right": 8
         },
         "transform": [
           {
